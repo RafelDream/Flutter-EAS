@@ -34,10 +34,14 @@ class HomePage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: ListView(
               children: [
-                // judul “Home Page”
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.95),
+                    color: const Color.fromARGB(
+                      212,
+                      222,
+                      226,
+                      226,
+                    ).withValues(alpha: 0.95),
                     borderRadius: BorderRadius.circular(25),
                     boxShadow: [
                       BoxShadow(
@@ -51,12 +55,15 @@ class HomePage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.home, color: Colors.blueAccent),
+                      const Icon(
+                        Icons.home,
+                        color: Color.fromARGB(255, 10, 137, 222),
+                      ),
                       const SizedBox(width: 8),
                       Text(
                         'Home Page',
-                        style: GoogleFonts.lato(
-                          color: Colors.blueAccent,
+                        style: GoogleFonts.inter(
+                          color: const Color.fromARGB(255, 33, 101, 218),
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),
@@ -65,11 +72,14 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 25),
-
-                // Profile Card
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.95),
+                    color: const Color.fromARGB(
+                      255,
+                      236,
+                      232,
+                      232,
+                    ).withValues(alpha: 0.95),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(25),
                       topRight: Radius.circular(25),
@@ -88,10 +98,28 @@ class HomePage extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const CircleAvatar(
-                            radius: 45,
-                            backgroundImage: AssetImage(
-                              'assets/images/Yo.jpeg',
+                          Container(
+                            padding: const EdgeInsets.all(3),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color.fromRGBO(
+                                    6,
+                                    194,
+                                    211,
+                                    1,
+                                  ).withValues(alpha: 0.25),
+                                  blurRadius: 6,
+                                  offset: const Offset(0, 3),
+                                ),
+                              ],
+                            ),
+                            child: const CircleAvatar(
+                              radius: 50,
+                              backgroundImage: AssetImage(
+                                'assets/images/ENTY.gif',
+                              ),
                             ),
                           ),
                           const SizedBox(width: 16),
@@ -101,35 +129,35 @@ class HomePage extends StatelessWidget {
                               children: [
                                 Text(
                                   user.username,
-                                  style: GoogleFonts.lato(
-                                    fontSize: 18,
+                                  style: GoogleFonts.shadowsIntoLight(
+                                    fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 Text(
                                   user.email,
-                                  style: GoogleFonts.lato(
+                                  style: GoogleFonts.inter(
                                     fontSize: 15,
                                     color: Colors.black54,
                                   ),
                                 ),
                                 Text(
                                   'Hobby: ${user.hobby}',
-                                  style: GoogleFonts.lato(
+                                  style: GoogleFonts.inter(
                                     fontSize: 15,
                                     color: Colors.black54,
                                   ),
                                 ),
                                 Text(
                                   'Umur: ${user.age}',
-                                  style: GoogleFonts.lato(
+                                  style: GoogleFonts.inter(
                                     fontSize: 15,
                                     color: Colors.black54,
                                   ),
                                 ),
                                 Text(
                                   'Asal: ${user.origin}',
-                                  style: GoogleFonts.lato(
+                                  style: GoogleFonts.inter(
                                     fontSize: 15,
                                     color: Colors.black54,
                                   ),
@@ -145,12 +173,17 @@ class HomePage extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.blueAccent.withValues(alpha: 0.1),
+                            color: const Color.fromARGB(
+                              255,
+                              9,
+                              155,
+                              218,
+                            ).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             user.description,
-                            style: GoogleFonts.lato(
+                            style: GoogleFonts.inter(
                               fontSize: 15,
                               color: Colors.black87,
                               fontStyle: FontStyle.italic,
@@ -158,72 +191,58 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                       const SizedBox(height: 20),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.blueAccent,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
-                                ),
-                              ),
-                              onPressed: () {
-                                context.pushNamed(
-                                  'profile',
-                                  pathParameters: {'username': username},
-                                );
-                              },
-                              icon: const Icon(Icons.person),
-                              label: const Text('Profile Settings'),
+
+                      // 🔹 Tombol Edit Profil
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color.fromARGB(
+                              255,
+                              5,
+                              132,
+                              161,
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.redAccent,
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
-                                ),
-                              ),
-                              onPressed: () {
-                                context.read<UserProvider>().logout();
-                                context.goNamed('login');
-                              },
-                              icon: const Icon(Icons.logout),
-                              label: const Text('Logout'),
+                            foregroundColor: const Color.fromARGB(
+                              255,
+                              255,
+                              255,
+                              255,
                             ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
-                        ],
+                          onPressed: () {
+                            context.pushNamed(
+                              'profile',
+                              pathParameters: {'username': username},
+                            );
+                          },
+                          icon: const Icon(Icons.person),
+                          label: const Text('Edit Profile'),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                //My Gallery Card
+
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.95),
+                    color: const Color.fromARGB(
+                      212,
+                      222,
+                      226,
+                      226,
+                    ).withValues(alpha: 0.95),
                     borderRadius: const BorderRadius.only(
                       bottomLeft: Radius.circular(25),
                       bottomRight: Radius.circular(25),
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color.fromARGB(
-                          255,
-                          236,
-                          0,
-                          0,
-                        ).withValues(alpha: 0.25),
+                        color: Colors.black.withValues(alpha: 0.25),
                         blurRadius: 10,
                         offset: const Offset(0, 6),
                       ),
@@ -234,7 +253,7 @@ class HomePage extends StatelessWidget {
                     children: [
                       Text(
                         "My Gallery",
-                        style: GoogleFonts.lato(
+                        style: GoogleFonts.inter(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),

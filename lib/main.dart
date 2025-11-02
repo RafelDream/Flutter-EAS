@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'providers/user_provider.dart';
 import 'pages/home_page.dart';
 import 'pages/profil_page.dart';
-import 'pages/login_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
@@ -22,14 +21,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final router = GoRouter(
-      initialLocation: '/login',
+      initialLocation: '/home',
       routes: [
-        GoRoute(
-          path: '/login',
-          name: 'login',
-          pageBuilder: (context, state) =>
-              _buildPageWithTransition(const LoginPage()),
-        ),
         GoRoute(
           path: '/home',
           name: 'home',
@@ -64,7 +57,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'Profile App',
+      title: 'Flutter Home Page',
       routerConfig: router,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
@@ -74,7 +67,7 @@ class MyApp extends StatelessWidget {
     );
   }
 
-  /// 🔹 Fungsi helper untuk menambahkan animasi transisi halus antar halaman
+  /// Animasi transisi antar halaman
   static CustomTransitionPage _buildPageWithTransition(Widget child) {
     return CustomTransitionPage(
       child: child,

@@ -23,8 +23,8 @@ class _ProfilePageState extends State<ProfilePage> {
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController hobbyController;
-  late TextEditingController ageController;
-  late TextEditingController originController;
+  late TextEditingController umurController;
+  late TextEditingController asalController;
   late TextEditingController descController;
 
   @override
@@ -34,8 +34,8 @@ class _ProfilePageState extends State<ProfilePage> {
     nameController = TextEditingController(text: user.username);
     emailController = TextEditingController(text: user.email);
     hobbyController = TextEditingController(text: user.hobby);
-    ageController = TextEditingController(text: user.age.toString());
-    originController = TextEditingController(text: user.origin);
+    umurController = TextEditingController(text: user.age.toString());
+    asalController = TextEditingController(text: user.origin);
     descController = TextEditingController(text: user.description);
   }
 
@@ -54,7 +54,6 @@ class _ProfilePageState extends State<ProfilePage> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              // 🔹 Header dengan tombol kembali
               Row(
                 children: [
                   IconButton(
@@ -63,7 +62,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   Text(
                     'Edit Profile',
-                    style: GoogleFonts.lato(
+                    style: GoogleFonts.inter(
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
@@ -73,10 +72,14 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               const SizedBox(height: 30),
 
-              // 🔹 Card utama berisi seluruh form
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.95),
+                  color: const Color.fromARGB(
+                    212,
+                    222,
+                    226,
+                    226,
+                  ).withValues(alpha: 0.95),
                   borderRadius: BorderRadius.circular(25),
                   boxShadow: [
                     BoxShadow(
@@ -89,44 +92,39 @@ class _ProfilePageState extends State<ProfilePage> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    // 🔹 Foto profil
                     const CircleAvatar(
                       radius: 60,
-                      backgroundImage: NetworkImage(
-                        'https://m.media-amazon.com/images/I/51SvD-Q7ZYL.jpg',
-                      ),
+                      backgroundImage: AssetImage('assets/images/ENTY.gif'),
                     ),
                     const SizedBox(height: 25),
 
-                    // 🔹 Form input field
                     _buildTextField('Name', nameController),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 18),
                     _buildTextField('Email', emailController),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 18),
                     _buildTextField('Hobby', hobbyController),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 18),
                     _buildTextField(
                       'Umur',
-                      ageController,
+                      umurController,
                       keyboardType: TextInputType.number,
                     ),
-                    const SizedBox(height: 15),
-                    _buildTextField('Asal', originController),
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 18),
+                    _buildTextField('Asal', asalController),
+                    const SizedBox(height: 18),
                     _buildTextField('Deskripsi', descController, maxLines: 3),
 
                     const SizedBox(height: 25),
 
-                    // 🔹 Tombol Simpan
                     ElevatedButton.icon(
                       onPressed: () {
-                        final age = int.tryParse(ageController.text) ?? 0;
+                        final age = int.tryParse(umurController.text) ?? 0;
                         context.read<UserProvider>().updateProfile(
                           nameController.text,
                           emailController.text,
                           hobbyController.text,
                           age,
-                          originController.text,
+                          asalController.text,
                           descController.text,
                         );
                         Navigator.pop(context);
@@ -162,24 +160,37 @@ class _ProfilePageState extends State<ProfilePage> {
     TextInputType keyboardType = TextInputType.text,
     int maxLines = 1,
   }) {
-    return TextField(
-      controller: controller,
-      keyboardType: keyboardType,
-      maxLines: maxLines,
-      style: const TextStyle(color: Colors.black87),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: GoogleFonts.lato(
-          color: Colors.black87,
-          fontWeight: FontWeight.w500,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: GoogleFonts.inter(
+            color: Colors.black87,
+            fontWeight: FontWeight.w600,
+            fontSize: 15,
+          ),
         ),
-        filled: true,
-        fillColor: Colors.grey.withValues(alpha: 0.1),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide.none,
+        const SizedBox(height: 6),
+        TextField(
+          controller: controller,
+          keyboardType: keyboardType,
+          maxLines: maxLines,
+          style: const TextStyle(color: Colors.black87),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.grey.withValues(alpha: 0.1),
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 12,
+              horizontal: 14,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: BorderSide.none,
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }
